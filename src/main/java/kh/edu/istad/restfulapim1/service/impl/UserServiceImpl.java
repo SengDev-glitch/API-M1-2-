@@ -35,6 +35,7 @@ public class UserServiceImpl implements UserService {
     public UserRespone create(AddUserRequest addUserRequest){
         User user = new User();
         user.setName(addUserRequest.name());
+        user.setFullName(addUserRequest.fullName());
         user.setPassword(addUserRequest.password());
         user.setEmail(addUserRequest.email());
 

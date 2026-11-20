@@ -16,8 +16,8 @@ public class UserRepository {
     }
 
     public UserRepository(){
-        User user1 = new User(UUID.randomUUID(),"koko", "koko@gmail.com", "12345");
-        User user2 = new User(UUID.randomUUID(),"kaka", "kaka@gmail.com", "23456");
+        User user1 = new User();
+        User user2 = new User();
 
         users = new ArrayList<>();
         users.add(user1);
