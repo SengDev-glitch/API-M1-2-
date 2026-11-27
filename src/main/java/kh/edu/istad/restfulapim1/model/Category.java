@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -13,9 +15,12 @@ import lombok.Setter;
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private  Integer categoryId;
+    private Integer categoryId;
     @Column(nullable = false, length = 30)
     private String categoryName;
     @Column(nullable = false, length = 225)
     private String categoryIcon;
+
+    @OneToMany(mappedBy = "category")
+    private List<Product> products;
 }

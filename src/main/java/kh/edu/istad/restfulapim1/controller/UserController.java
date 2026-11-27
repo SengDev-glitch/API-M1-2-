@@ -14,6 +14,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("api/v1/users")
 @RequiredArgsConstructor
+
 public class UserController {
 
 
@@ -33,5 +34,10 @@ public class UserController {
     @GetMapping
     public List<UserRespone> getUsers(){
         return userService.getUsers();
+    }
+
+    @GetMapping("/{id}")
+    public UserRespone getUserById(@PathVariable UUID id){
+        return userService.getUserById(id);
     }
 }

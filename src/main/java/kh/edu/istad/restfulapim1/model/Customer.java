@@ -21,4 +21,6 @@ public class Customer {
     private String  phoneNumber;
     private Boolean isDeleted;
 
+    @OneToOne
+    private User user;
 }

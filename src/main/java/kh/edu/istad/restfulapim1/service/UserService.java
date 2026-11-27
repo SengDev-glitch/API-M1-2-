@@ -14,4 +14,5 @@ public interface UserService {
     List<UserRespone> getUsers();
 
 
+   UserRespone getUserById(UUID id);
 }

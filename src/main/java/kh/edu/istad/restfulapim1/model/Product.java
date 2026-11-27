@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.type.descriptor.jdbc.VarcharJdbcType;
 
 import java.math.BigDecimal;
 
@@ -22,7 +21,13 @@ public class Product {
     private String code;
     @Column(nullable = false, length = 225)
     private String name;
-    private int quantity;
+    @Column(nullable = false)
+    private Integer quantity;
+    @Column(nullable = false)
     private BigDecimal price;
+    @Column(nullable = false)
     private Boolean isActive;
+
+    @ManyToOne
+    private Category category;
 }
