@@ -1,8 +1,10 @@
 package kh.edu.istad.restfulapim1.service.impl;
 
-import ch.qos.logback.classic.Logger;
+
 import kh.edu.istad.restfulapim1.dto.AddUserRequest;
+import kh.edu.istad.restfulapim1.dto.UpdateUserRequest;
 import kh.edu.istad.restfulapim1.dto.UserRespone;
+import kh.edu.istad.restfulapim1.mapper.UserMapper;
 import kh.edu.istad.restfulapim1.model.User;
 import kh.edu.istad.restfulapim1.repository.UserRepository;
 import kh.edu.istad.restfulapim1.service.UserService;
@@ -22,37 +24,49 @@ import java.util.UUID;
 public class UserServiceImpl implements UserService {
 
     private  final UserRepository userRepository;
+    private final UserMapper userMapper;
+
+
 
     @Override
     public void deleteById(UUID id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "User not found"
+                 ));
+        userRepository.delete(user);
 
+        
     }
-
-
 
     @Override
     public UserRespone create(AddUserRequest addUserRequest){
-        User user = new User();
-        user.setName(addUserRequest.name());
-        user.setFullName(addUserRequest.fullName());
-        user.setEmail(addUserRequest.email());
-        user.setPassword(addUserRequest.password());
-
+        User user = userMapper.mapUserCreateRequestToUser(addUserRequest);
         User savedUser = userRepository.save(user);
 
         log.info("After save user id {}",user.getId());
-        return UserRespone.builder()
-                .id(savedUser.getId())
-                .name(savedUser.getName())
-                .build();
+        return userMapper.mapUserToUserResponse(savedUser);
     }
 
     @Autowired
     public List<UserRespone> getUsers() {
         return userRepository.findAll()
                 .stream()
-                .map(user -> UserRespone.builder().id(user.getId()).name(user.getName()).build())
+                .map(userMapper::mapUserToUserResponse)
                 .toList();
+    }
+
+    @Override
+    public UserRespone updateById(UUID id, UpdateUserRequest updateUserRequest) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
+
+        userMapper.mapUpdateUserRequestToUser(updateUserRequest, user);
+
+        userRepository.save(user);
+        return userMapper.mapUserToUserResponse(user);
     }
 
     @Override
@@ -67,4 +81,7 @@ public class UserServiceImpl implements UserService {
                         "User not found"));
 
     }
+
+
+
 }

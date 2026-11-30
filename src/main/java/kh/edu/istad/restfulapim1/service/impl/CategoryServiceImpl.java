@@ -34,14 +34,16 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public List<CategoryResponse> getCategories() {
-        return categoryRepository.findAll().stream()
+        return categoryRepository.findAll()
+                .stream()
                 .map(this::toResponse)
                 .toList();
     }
 
     @Override
     public CategoryResponse getCategoryById(Integer id) {
-        return categoryRepository.findById(id)
+        return categoryRepository
+                .findById(id)
                 .map(this::toResponse)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Category with id " + id + " not found"));
